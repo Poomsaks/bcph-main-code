@@ -1,0 +1,149 @@
+.chat-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  position: relative;
+  align-items: center;
+
+  .chat-messages {
+    flex: 1;
+    padding: 20px;
+    width: 60%;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 60px;
+  }
+
+  .chat-intro-center {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    .intro-message {
+      max-width: 80%;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+  }
+
+  .message {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 15px;
+  max-width: 70%;
+
+  .sender-name {
+    font-size: 13px;
+    color: #888;
+    margin-bottom: 4px;
+  }
+
+  .message-row {
+    display: flex;
+    align-items: center;
+  }
+
+  .message-content {
+    border-radius: 10px;
+    padding: 10px 15px;
+    font-size: 14px;
+    max-width: 100%;
+    word-break: break-word;
+  }
+
+  &.user-message {
+    align-self: flex-end;
+    .message-row {
+      justify-content: flex-end;
+    }
+
+    .message-content {
+      /* background-color: #a0d1ff; */
+      color: rgb(171, 171, 171);
+    }
+
+    .icon-actions {
+      margin-left: 8px;
+      display: flex;
+      gap: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+  }
+
+  &.bot-message {
+    align-self: flex-start;
+
+    .message-row {
+      justify-content: flex-start;
+    }
+
+    /* .message-content {
+      background-color: #e1e1e1;
+    } */
+
+    .icon-bot {
+      margin-right: 8px;
+      font-size: 20px;
+    }
+  }
+}
+
+
+  .chat-input {
+    position: sticky;
+    bottom: 0;
+    background-color: #fff;
+    padding: 15px 20px;
+    width: 60%;
+    z-index: 10;
+
+    .input-container {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+
+      .new-dialog {
+        position: absolute;
+        top: -40px;
+        right: 0;
+
+        .new-dialog-btn {
+          background-color: #fff;
+          border: none;
+          border-radius: 20px;
+          padding: 6px 12px;
+          font-size: 14px;
+          cursor: pointer;
+        }
+      }
+
+      input {
+        flex: 1;
+        padding: 12px 16px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-size: 14px;
+        outline: none;
+      }
+
+      .input-actions {
+        position: absolute;
+        right: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        display: flex;
+        gap: 10px;
+
+        .action-btn {
+          background: none;
+          border: none;
+          cursor: pointer;
+        }
+      }
+    }
+  }
+}

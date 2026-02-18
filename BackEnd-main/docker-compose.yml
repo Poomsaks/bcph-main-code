@@ -1,0 +1,42 @@
+# version: "3.8"
+# services:
+#   flask_app:
+#     build:
+#       context: .
+#     environment:
+#       - FLASK_ENV=development
+#     ports:
+#       - "5000:5000"
+#     volumes:
+#       - .:/app
+#     command: flask run --host=0.0.0.0 --port=5000
+
+
+version: "3.8"
+services:
+  flask_app:
+    build:
+      context: .
+    environment:
+      - FLASK_ENV=development
+      - DB_HOST=pgvector
+      - DB_PORT=5432
+      - DB_USER=postgres
+      - DB_PASSWORD=1234
+      - DB_NAME=postgres
+    ports:
+      - "5000:5000"
+    volumes:
+      - .:/app
+    command: flask run --host=0.0.0.0 --port=5000
+    depends_on:
+      - pgvector
+
+  pgvector:
+    image: ankane/pgvector
+    environment:
+      - POSTGRES_PASSWORD=1234
+      - POSTGRES_USER=postgres
+      - POSTGRES_DB=postgres
+    ports:
+      - "5432:5432"
